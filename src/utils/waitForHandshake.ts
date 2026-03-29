@@ -1,14 +1,14 @@
 /* eslint "no-async-promise-executor": "off" */
-import { Types } from "ably";
 import { nanoid } from "nanoid";
 import { waitForAttached } from "./waitForAttached";
 import { waitForMessage } from "./waitForMessage";
+import { InboundMessage, RealtimeChannel } from "ably";
 
 export function waitForHandshake(
-  channel: Types.RealtimeChannelCallbacks,
+  channel: RealtimeChannel,
   interval = 1000,
   timeout: number | false = false,
-  acceptHandshakeIf?: (message: Types.Message) => boolean,
+  acceptHandshakeIf?: (message: InboundMessage) => boolean,
 ) {
   let canceled = false;
   const handshakeId = nanoid();

@@ -25,10 +25,10 @@
     "build:cjs": "swc -C module.type=commonjs ./src -d ./lib/cjs",
     "build:types": "tsc -p .",
     "build": "run-p build:*",
-    "prepare": "cp -r stubs ./node_modules; husky"
+    "prepare": "cp -r stubs/mitt ./node_modules; husky"
   },
   "dependencies": {
-    "ably": "^1.2.34",
+    "ably": "^2.0.0",
     "mitt": "^3.0.0",
     "nanoid": "^5.1.7",
     "retry-as-promised": "^7.1.1",
@@ -51,7 +51,7 @@
     "use-sync-external-store": "^1.6.0"
   },
   "peerDependencies": {
-    "ably": ">=1.0.0",
+    "ably": ">=2.0.0",
     "react": ">=18.0.0||>=17.0.0||>=19.0.0",
     "react-dom": ">=18.0.0||>=17.0.0||>=19.0.0",
     "use-sync-external-store": ">=1.0.0"

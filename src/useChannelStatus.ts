@@ -1,7 +1,7 @@
-import { Types } from "ably";
+import { RealtimeChannel } from "ably";
 import { useSyncExternalStore } from "use-sync-external-store/shim";
 
-function subscribeToAllStateChanges(channel: Types.RealtimeChannelCallbacks | null) {
+function subscribeToAllStateChanges(channel: RealtimeChannel | null) {
   return (handler: () => void) => {
     channel?.on("attached", handler);
     channel?.on("attaching", handler);
@@ -23,7 +23,7 @@ function subscribeToAllStateChanges(channel: Types.RealtimeChannelCallbacks | nu
   };
 }
 
-export function useChannelStatus(channel: Types.RealtimeChannelCallbacks | null) {
+export function useChannelStatus(channel: RealtimeChannel | null) {
   const status = useSyncExternalStore(
     (handler) => subscribeToAllStateChanges(channel)(handler),
     () => channel?.state ?? null,

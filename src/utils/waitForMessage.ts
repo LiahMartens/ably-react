@@ -1,8 +1,8 @@
-import { Types } from "ably";
+import { InboundMessage, RealtimeChannel } from "ably";
 
 export function waitForMessage(
-  channel: Types.RealtimeChannelCallbacks,
-  when: (message: Types.Message) => boolean,
+  channel: RealtimeChannel,
+  when: (message: InboundMessage) => boolean,
   timeout: number | false = false,
 ) {
   let cancel = () => {};
@@ -15,8 +15,8 @@ export function waitForMessage(
     }
   };
 
-  const promise = new Promise<Types.Message | null>((resolve, reject) => {
-    const handler = (message: Types.Message) => {
+  const promise = new Promise<InboundMessage | null>((resolve, reject) => {
+    const handler = (message: InboundMessage) => {
       if (when(message)) {
         cancelTimeout();
         channel.unsubscribe(handler);
@@ -39,7 +39,7 @@ export function waitForMessage(
         reject();
       }, timeout);
     }
-  }) as Promise<Types.Message> & {
+  }) as Promise<InboundMessage> & {
     cancel: typeof cancel;
   };
   promise.cancel = cancel;

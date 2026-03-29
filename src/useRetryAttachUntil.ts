@@ -1,11 +1,11 @@
-import { Types } from "ably";
+import { ChannelStateChange, RealtimeChannel } from "ably";
 import { useEffect, useRef } from "react";
 
 export function useRetryAttachUntil(
-  channel: Types.RealtimeChannelCallbacks | null,
+  channel: RealtimeChannel | null,
   retryTimeout: number,
-  untilCallback: (retryCount: number, event: Types.ChannelStateChange) => boolean,
-  onFail?: (event: Types.ChannelStateChange) => void,
+  untilCallback: (retryCount: number, event: ChannelStateChange) => boolean,
+  onFail?: (event: ChannelStateChange) => void,
 ) {
   const retryCountRef = useRef(0);
   const reattachTimeoutIdRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -18,7 +18,7 @@ export function useRetryAttachUntil(
       return () => {};
     }
 
-    const failedHandler = (event: Types.ChannelStateChange) => {
+    const failedHandler = (event: ChannelStateChange) => {
       if (untilCallback(retryCountRef.current, event)) {
         retryCountRef.current += retryCountRef.current;
         reattachTimeoutIdRef.current = setTimeout(() => {

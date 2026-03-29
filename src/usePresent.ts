@@ -1,8 +1,8 @@
-import type { Types } from "ably";
 import { retryAsPromised, Options as RetryOptions } from "retry-as-promised";
 import { useEffect, useRef } from "react";
 import { useCallbackRef } from "use-auto-callback-ref";
 import { debounce } from "./utils";
+import { ErrorInfo, RealtimeChannel } from "ably";
 
 type Options = {
   debounce?: number;
@@ -12,11 +12,7 @@ type Options = {
 /*
  * This hook is simply used to present a client to a channel
  */
-export function usePresent(
-  clientId: string,
-  channel: Types.RealtimeChannelCallbacks | null,
-  options?: Options,
-) {
+export function usePresent(clientId: string, channel: RealtimeChannel | null, options?: Options) {
   const leaveChannelTimeoutIdRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const clearLeaveChannelTimeoutRef = useCallbackRef(() => {
@@ -44,25 +40,22 @@ export function usePresent(
               if (channel?.state !== "attached") {
                 throw new Error("Channel not ready");
               }
-              channel.presence.get(
-                {
-                  waitForSync: true,
-                  clientId,
-                },
-                (err, presence) => {
-                  if (err) return reject(err);
-                  const isPresent = !!presence?.some((p) => p.clientId === clientId);
+              channel.presence
+                .get({ waitForSync: true, clientId })
+                .then((presence) => {
+                  const isPresent = presence.length > 0;
                   if (!isPresent) {
                     // only re-enter if not already present
-                    return channel?.presence.enter(undefined, (enterError) => {
+                    return channel?.presence.enter().catch((enterError: ErrorInfo) => {
                       if (enterError) return reject(enterError);
                       return resolve();
                     });
                   }
-
                   return resolve();
-                },
-              );
+                })
+                .catch((err: ErrorInfo) => {
+                  return reject(err);
+                });
             }),
           {
             backoffBase: 2000,
@@ -80,7 +73,7 @@ export function usePresent(
           if (channel?.state !== "attached") {
             throw new Error("Channel not ready");
           }
-          channel?.presence.subscribe(enterClientIfNotPresent, (err) => {
+          channel?.presence.subscribe(enterClientIfNotPresent).catch((err: ErrorInfo) => {
             if (err) return reject(err);
             return resolve();
           });

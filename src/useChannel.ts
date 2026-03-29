@@ -1,8 +1,8 @@
-import { Realtime, Types } from "ably";
+import { Realtime, RealtimeChannel } from "ably";
 import { useEffect, useState } from "react";
 
 export function useChannel(client: Realtime | null, channelName: string) {
-  const [channel, setChannel] = useState<Types.RealtimeChannelCallbacks | null>(null);
+  const [channel, setChannel] = useState<RealtimeChannel | null>(null);
 
   useEffect(() => {
     // this should only run if

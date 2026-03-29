@@ -1,9 +1,6 @@
-import { Types } from "ably";
+import { RealtimeChannel } from "ably";
 
-export function waitForAttached(
-  channel: Types.RealtimeChannelCallbacks,
-  timeout: number | false = false,
-) {
+export function waitForAttached(channel: RealtimeChannel, timeout: number | false = false) {
   let cancel = () => {};
   let rejectTimeoutId: ReturnType<typeof setTimeout> | null = null;
 

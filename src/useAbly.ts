@@ -11,9 +11,9 @@ type UseAblyOptions = {
   autoConnect?: boolean;
   name?: string;
   authCallback?: (
-    data: Ably.Types.TokenParams,
-  ) => Promise<Ably.Types.TokenDetails | Ably.Types.TokenRequest | string | null>;
-  clientOptions?: Ably.Types.ClientOptions;
+    data: Ably.TokenParams,
+  ) => Promise<Ably.TokenDetails | Ably.TokenRequest | string | null>;
+  clientOptions?: Ably.ClientOptions;
 };
 
 export function useAbly(options: UseAblyOptions) {

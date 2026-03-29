@@ -1,13 +1,13 @@
-import { Types } from "ably";
 import { useEffect, useRef, useState } from "react";
 import { useCallbackRef } from "use-auto-callback-ref";
 import { useChannelStatus } from "./useChannelStatus";
+import { ErrorInfo, PresenceMessage, RealtimeChannel } from "ably";
 
 // can be used to determine whether a client is present on a specific channel
 export function useIsClientPresent(
-  channel: Types.RealtimeChannelCallbacks | null,
+  channel: RealtimeChannel | null,
   clientId: string,
-  onError?: (error: Types.ErrorInfo | null | undefined) => void,
+  onError?: (error: ErrorInfo) => void,
 ) {
   const channelStatus = useChannelStatus(channel);
   const updatePresenceTimeoutIdRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -23,17 +23,16 @@ export function useIsClientPresent(
     }
 
     updatePresenceTimeoutIdRef.current = setTimeout(() => {
-      channel?.presence.get((getPresenceError, presence) => {
-        // trigger error handler if there is an error
-        if (getPresenceError) onErrorRef.current?.(getPresenceError);
-        setIsPresent(presence?.some((p) => p.clientId === clientId) ?? false);
-      });
+      channel?.presence
+        .get({ clientId, waitForSync: true })
+        .then((pr) => setIsPresent(pr.length > 0))
+        .catch((err: ErrorInfo) => onErrorRef.current?.(err));
     }, 300);
   }, [clientId, updatePresenceTimeoutIdRef]);
 
   useEffect(() => {
     // attach handler
-    const handler = (message: Types.PresenceMessage) => {
+    const handler = (message: PresenceMessage) => {
       if (message.clientId === clientId) {
         // need to also fetch the actual presence (https://ably.com/tutorials/presence#tutorial-step-5)
         // the presence events can come in out of sync
@@ -43,15 +42,14 @@ export function useIsClientPresent(
 
     channel?.on("attached", updateClientPresenceRef.current);
     channel?.on("update", updateClientPresenceRef.current);
-    channel?.presence.subscribe(handler, (err) => {
+    channel?.presence.subscribe(handler).catch((err: ErrorInfo) => {
       // trigger error handler
       if (err) onErrorRef.current?.(err);
       // check if client is already present
-      channel?.presence.get((getPresenceError, presence) => {
-        // trigger error handler if there is an error
-        if (getPresenceError) onErrorRef.current?.(getPresenceError);
-        setIsPresent(presence?.some((p) => p.clientId === clientId) ?? false);
-      });
+      channel?.presence
+        .get({ clientId, waitForSync: true })
+        .then((pr) => setIsPresent(pr.length > 0))
+        .catch((err: ErrorInfo) => onErrorRef.current?.(err));
     });
 
     return () => {
