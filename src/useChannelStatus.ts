@@ -1,5 +1,5 @@
 import { RealtimeChannel } from "ably";
-import { useSyncExternalStore } from "use-sync-external-store/shim";
+import { useSyncExternalStore } from "react";
 
 function subscribeToAllStateChanges(channel: RealtimeChannel | null) {
   return (handler: () => void) => {

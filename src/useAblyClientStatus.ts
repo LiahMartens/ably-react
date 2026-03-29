@@ -1,5 +1,5 @@
 import { Realtime } from "ably";
-import { useSyncExternalStore } from "use-sync-external-store/shim";
+import { useSyncExternalStore } from "react";
 
 export enum AblyClientStatus {
   IDLE = "idle",

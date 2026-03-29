@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "use-sync-external-store/shim";
+import { useSyncExternalStore } from "react";
 import { AblyClients } from "./AblyClients.js";
 
 export function useAblyClient(name = "default") {
