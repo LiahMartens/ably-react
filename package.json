@@ -1,14 +1,14 @@
 {
   "name": "ably-react",
-  "version": "1.1.0",
+  "version": "2.0.0-beta.0",
   "license": "MIT",
   "author": {
-    "name": "Liam Martens",
-    "email": "hi@liammartens.com"
+    "name": "Liah (Liam) Martens",
+    "email": "hi@liahmartens.com"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/LiamMartens/ably-react"
+    "url": "git+https://github.com/LiamMartens/ably-react.git"
   },
   "files": [
     "lib"
