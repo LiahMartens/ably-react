@@ -27,14 +27,14 @@ export function usePresent(
   }, [leaveChannelTimeoutIdRef]);
 
   const leaveChannelPresenceRef = useCallbackRef(() => {
-    clearLeaveChannelTimeoutRef.current();
+    clearLeaveChannelTimeoutRef.current?.();
     leaveChannelTimeoutIdRef.current = setTimeout(() => {
       channel?.presence.leave();
     }, 1000);
   }, [channel, clearLeaveChannelTimeoutRef]);
 
   useEffect(() => {
-    clearLeaveChannelTimeoutRef.current();
+    clearLeaveChannelTimeoutRef.current?.();
 
     const enterClientIfNotPresent = debounce(
       () =>
@@ -103,7 +103,7 @@ export function usePresent(
       // cancel client entering if pending
       enterClientIfNotPresent.cancel();
       // leave
-      leaveChannelPresenceRef.current();
+      leaveChannelPresenceRef.current?.();
     };
   }, [clientId, channel]);
 }

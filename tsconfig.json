@@ -1,8 +1,9 @@
 {
   "compilerOptions": {
+    "rootDir": "./src",
     "outDir": "lib",
-    "module": "ESNext",
-    "moduleResolution": "node",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "target": "ES6",
     "jsx": "preserve",
     "declaration": true,
@@ -11,7 +12,6 @@
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "strictNullChecks": true,
-    "baseUrl": "./",
     "paths": {
       "@/": ["./src/*"]
     }
