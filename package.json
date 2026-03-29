@@ -1,6 +1,6 @@
 {
   "name": "ably-react",
-  "version": "2.0.0-beta.0",
+  "version": "2.0.0-beta.1",
   "license": "MIT",
   "author": {
     "name": "Liah (Liam) Martens",
@@ -15,14 +15,18 @@
   ],
   "type": "module",
   "sideEffects": false,
-  "main": "lib/cjs/index.js",
-  "module": "lib/esm/index.mjs",
+  "module": "lib/index.js",
   "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    }
+  },
   "scripts": {
     "format": "oxfmt",
     "lint": "oxlint --fix",
-    "build:esm": "swc -C module.type=es6 ./src -d ./lib/esm",
-    "build:cjs": "swc -C module.type=commonjs ./src -d ./lib/cjs",
+    "build:js": "swc -C module.type=es6 ./src -d ./lib",
     "build:types": "tsc -p .",
     "build": "run-p build:*",
     "prepare": "cp -r stubs/mitt ./node_modules; husky"
