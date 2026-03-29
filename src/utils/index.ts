@@ -1,4 +1,4 @@
-export { waitForAttached } from "./waitForAttached";
-export { waitForMessage } from "./waitForMessage";
-export { waitForHandshake } from "./waitForHandshake";
-export { debounce } from "./debounce";
+export { waitForAttached } from "./waitForAttached.js";
+export { waitForMessage } from "./waitForMessage.js";
+export { waitForHandshake } from "./waitForHandshake.js";
+export { debounce } from "./debounce.js";

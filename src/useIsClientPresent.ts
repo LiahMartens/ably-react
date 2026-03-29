@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useCallbackRef } from "use-auto-callback-ref";
-import { useChannelStatus } from "./useChannelStatus";
+import { useChannelStatus } from "./useChannelStatus.js";
 import { ErrorInfo, PresenceMessage, RealtimeChannel } from "ably";
 
 // can be used to determine whether a client is present on a specific channel

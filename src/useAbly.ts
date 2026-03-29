@@ -1,9 +1,9 @@
 import Ably from "ably";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { nanoid } from "nanoid";
-import { useAblyClientStatus } from "./useAblyClientStatus";
-import { AblyClients } from "./AblyClients";
-import { useClientId } from "./useClientId";
+import { useAblyClientStatus } from "./useAblyClientStatus.js";
+import { AblyClients } from "./AblyClients.js";
+import { useClientId } from "./useClientId.js";
 
 type UseAblyOptions = {
   skip?: boolean;

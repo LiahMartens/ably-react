@@ -1,7 +1,7 @@
 import { retryAsPromised, Options as RetryOptions } from "retry-as-promised";
 import { useEffect, useRef } from "react";
 import { useCallbackRef } from "use-auto-callback-ref";
-import { debounce } from "./utils";
+import { debounce } from "./utils/index.js";
 import { ErrorInfo, RealtimeChannel } from "ably";
 
 type Options = {

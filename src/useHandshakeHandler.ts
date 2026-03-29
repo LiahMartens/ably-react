@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { waitForAttached } from "./utils";
+import { waitForAttached } from "./utils/index.js";
 import { InboundMessage, RealtimeChannel } from "ably";
 
 export function useHandshakeHandler(channel: RealtimeChannel | null) {

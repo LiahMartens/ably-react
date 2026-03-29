@@ -1,7 +1,7 @@
 /* eslint "no-async-promise-executor": "off" */
 import { nanoid } from "nanoid";
-import { waitForAttached } from "./waitForAttached";
-import { waitForMessage } from "./waitForMessage";
+import { waitForAttached } from "./waitForAttached.js";
+import { waitForMessage } from "./waitForMessage.js";
 import { InboundMessage, RealtimeChannel } from "ably";
 
 export function waitForHandshake(
