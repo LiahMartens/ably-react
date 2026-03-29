@@ -2,6 +2,19 @@
   "name": "mitt",
   "version": "3.0.0",
   "description": "Tiny 200b functional Event Emitter / pubsub.",
+  "keywords": [
+    "emitter",
+    "eventemitter",
+    "events",
+    "pubsub"
+  ],
+  "homepage": "https://github.com/developit/mitt",
+  "license": "MIT",
+  "repository": "developit/mitt",
+  "files": [
+    "dist",
+    "index.d.ts"
+  ],
   "type": "module",
   "exports": {
     ".": {
@@ -21,70 +34,6 @@
     "docs": "documentation readme src/index.ts --section API -q --parse-extension ts",
     "release": "npm run -s build -s && npm t && git commit -am $npm_package_version && git tag $npm_package_version && git push && git push --tags && npm publish"
   },
-  "repository": "developit/mitt",
-  "keywords": [
-    "events",
-    "eventemitter",
-    "emitter",
-    "pubsub"
-  ],
-  "homepage": "https://github.com/developit/mitt",
-  "authors": [
-    "Jason Miller <jason@developit.ca>"
-  ],
-  "license": "MIT",
-  "files": [
-    "dist",
-    "index.d.ts"
-  ],
-  "mocha": {
-    "extension": [
-      "ts"
-    ],
-    "require": [
-      "ts-node/register",
-      "esm"
-    ],
-    "spec": [
-      "test/*_test.ts"
-    ]
-  },
-  "eslintConfig": {
-    "extends": [
-      "developit",
-      "plugin:@typescript-eslint/eslint-recommended",
-      "plugin:@typescript-eslint/recommended"
-    ],
-    "parser": "@typescript-eslint/parser",
-    "parserOptions": {
-      "sourceType": "module"
-    },
-    "env": {
-      "browser": true,
-      "mocha": true,
-      "jest": false,
-      "es6": true
-    },
-    "globals": {
-      "expect": true
-    },
-    "rules": {
-      "semi": [
-        2,
-        "always"
-      ],
-      "jest/valid-expect": 0,
-      "@typescript-eslint/no-explicit-any": 0,
-      "@typescript-eslint/explicit-function-return-type": 0,
-      "@typescript-eslint/explicit-module-boundary-types": 0,
-      "@typescript-eslint/no-empty-function": 0,
-      "@typescript-eslint/no-non-null-assertion": 0
-    }
-  },
-  "eslintIgnore": [
-    "dist",
-    "index.d.ts"
-  ],
   "devDependencies": {
     "@types/chai": "^4.2.11",
     "@types/mocha": "^7.0.2",
@@ -105,5 +54,56 @@
     "sinon-chai": "^3.5.0",
     "ts-node": "^8.10.2",
     "typescript": "^3.9.7"
-  }
+  },
+  "eslintConfig": {
+    "env": {
+      "browser": true,
+      "es6": true,
+      "jest": false,
+      "mocha": true
+    },
+    "extends": [
+      "developit",
+      "plugin:@typescript-eslint/eslint-recommended",
+      "plugin:@typescript-eslint/recommended"
+    ],
+    "globals": {
+      "expect": true
+    },
+    "parser": "@typescript-eslint/parser",
+    "parserOptions": {
+      "sourceType": "module"
+    },
+    "rules": {
+      "@typescript-eslint/explicit-function-return-type": 0,
+      "@typescript-eslint/explicit-module-boundary-types": 0,
+      "@typescript-eslint/no-empty-function": 0,
+      "@typescript-eslint/no-explicit-any": 0,
+      "@typescript-eslint/no-non-null-assertion": 0,
+      "jest/valid-expect": 0,
+      "semi": [
+        2,
+        "always"
+      ]
+    }
+  },
+  "eslintIgnore": [
+    "dist",
+    "index.d.ts"
+  ],
+  "mocha": {
+    "extension": [
+      "ts"
+    ],
+    "require": [
+      "ts-node/register",
+      "esm"
+    ],
+    "spec": [
+      "test/*_test.ts"
+    ]
+  },
+  "authors": [
+    "Jason Miller <jason@developit.ca>"
+  ]
 }

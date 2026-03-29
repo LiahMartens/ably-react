@@ -12,6 +12,7 @@
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "strictNullChecks": true,
+    "lib": ["DOM", "ES2020"],
     "paths": {
       "@/": ["./src/*"]
     }

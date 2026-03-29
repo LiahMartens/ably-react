@@ -2,7 +2,6 @@
   "name": "ably-react",
   "version": "1.1.0",
   "license": "MIT",
-  "type": "module",
   "author": {
     "name": "Liam Martens",
     "email": "hi@liammartens.com"
@@ -14,6 +13,7 @@
   "files": [
     "lib"
   ],
+  "type": "module",
   "sideEffects": false,
   "main": "lib/cjs/index.js",
   "module": "lib/esm/index.mjs",
