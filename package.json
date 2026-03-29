@@ -1,10 +1,6 @@
 {
   "name": "ably-react",
-  "sideEffects": false,
   "version": "1.1.0",
-  "main": "lib/cjs/index.js",
-  "module": "lib/esm/index.mjs",
-  "types": "lib/index.d.ts",
   "license": "MIT",
   "author": {
     "name": "Liam Martens",
@@ -14,11 +10,27 @@
     "type": "git",
     "url": "https://github.com/LiamMartens/ably-react"
   },
+  "files": [
+    "lib"
+  ],
+  "sideEffects": false,
+  "main": "lib/cjs/index.js",
+  "module": "lib/esm/index.mjs",
+  "types": "lib/index.d.ts",
   "scripts": {
+    "format": "oxfmt",
+    "lint": "oxlint --fix",
     "build:esm": "swc -C module.type=es6 ./src -d ./lib/esm",
     "build:cjs": "swc -C module.type=commonjs ./src -d ./lib/cjs",
     "build:types": "tsc -p .",
     "build": "run-p build:*"
+  },
+  "dependencies": {
+    "ably": "^1.2.34",
+    "mitt": "^3.0.0",
+    "nanoid": "^3.0.0",
+    "retry-as-promised": "^7.0.4",
+    "use-auto-callback-ref": "^2.0.0"
   },
   "devDependencies": {
     "@swc/cli": "^0.1.59",
@@ -28,6 +40,8 @@
     "@types/use-sync-external-store": "^0.0.3",
     "eslint": "^8.2.0",
     "npm-run-all": "^4.1.5",
+    "oxfmt": "^0.42.0",
+    "oxlint": "^1.57.0",
     "react": "^18.1.0",
     "react-dom": "^18.1.0",
     "typescript": "^4.9.4",
@@ -38,23 +52,5 @@
     "react": ">=18.0.0||>=17.0.0",
     "react-dom": ">=18.0.0||>=17.0.0",
     "use-sync-external-store": ">=1.0.0"
-  },
-  "files": [
-    "lib"
-  ],
-  "dependencies": {
-    "@typescript-eslint/eslint-plugin": "^5.13.0",
-    "@typescript-eslint/parser": "^5.0.0",
-    "ably": "^1.2.34",
-    "eslint-config-airbnb": "19.0.4",
-    "eslint-config-airbnb-typescript": "17.0.0",
-    "eslint-plugin-import": "^2.25.3",
-    "eslint-plugin-jsx-a11y": "^6.5.1",
-    "eslint-plugin-react": "^7.28.0",
-    "eslint-plugin-react-hooks": "^4.3.0",
-    "mitt": "^3.0.0",
-    "nanoid": "^3.0.0",
-    "retry-as-promised": "^7.0.4",
-    "use-auto-callback-ref": "^1.0.0"
   }
 }

@@ -1,4 +1,4 @@
-import { Types } from 'ably';
+import { Types } from "ably";
 
 export function waitForMessage(
   channel: Types.RealtimeChannelCallbacks,
@@ -40,7 +40,7 @@ export function waitForMessage(
       }, timeout);
     }
   }) as Promise<Types.Message> & {
-    cancel: typeof cancel
+    cancel: typeof cancel;
   };
   promise.cancel = cancel;
 

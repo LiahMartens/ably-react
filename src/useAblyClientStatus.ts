@@ -1,17 +1,17 @@
-import { Realtime } from 'ably';
-import { useSyncExternalStore } from 'use-sync-external-store/shim';
+import { Realtime } from "ably";
+import { useSyncExternalStore } from "use-sync-external-store/shim";
 
 export enum AblyClientStatus {
-  IDLE = 'idle',
-  INITIALIZED = 'initialized',
-  CONNECTED = 'connected',
-  CONNECTING = 'connecting',
-  DISCONNECTED = 'disconnected',
-  SUSPENDED = 'suspended',
-  CLOSED = 'closed',
-  CLOSING = 'closing',
-  FAILED = 'failed',
-  UPDATE = 'update',
+  IDLE = "idle",
+  INITIALIZED = "initialized",
+  CONNECTED = "connected",
+  CONNECTING = "connecting",
+  DISCONNECTED = "disconnected",
+  SUSPENDED = "suspended",
+  CLOSED = "closed",
+  CLOSING = "closing",
+  FAILED = "failed",
+  UPDATE = "update",
 }
 
 const connectionStateToClientStatus = {
@@ -28,26 +28,26 @@ const connectionStateToClientStatus = {
 
 function subscribeToAllStatusChanges(client: Realtime | null) {
   return (handler: () => void) => {
-    client?.connection.on('initialized', handler);
-    client?.connection.on('connected', handler);
-    client?.connection.on('connecting', handler);
-    client?.connection.on('disconnected', handler);
-    client?.connection.on('suspended', handler);
-    client?.connection.on('closed', handler);
-    client?.connection.on('closing', handler);
-    client?.connection.on('failed', handler);
-    client?.connection.on('update', handler);
+    client?.connection.on("initialized", handler);
+    client?.connection.on("connected", handler);
+    client?.connection.on("connecting", handler);
+    client?.connection.on("disconnected", handler);
+    client?.connection.on("suspended", handler);
+    client?.connection.on("closed", handler);
+    client?.connection.on("closing", handler);
+    client?.connection.on("failed", handler);
+    client?.connection.on("update", handler);
 
     return () => {
-      client?.connection.off('initialized', handler);
-      client?.connection.off('connected', handler);
-      client?.connection.off('connecting', handler);
-      client?.connection.off('disconnected', handler);
-      client?.connection.off('suspended', handler);
-      client?.connection.off('closed', handler);
-      client?.connection.off('closing', handler);
-      client?.connection.off('failed', handler);
-      client?.connection.off('update', handler);
+      client?.connection.off("initialized", handler);
+      client?.connection.off("connected", handler);
+      client?.connection.off("connecting", handler);
+      client?.connection.off("disconnected", handler);
+      client?.connection.off("suspended", handler);
+      client?.connection.off("closed", handler);
+      client?.connection.off("closing", handler);
+      client?.connection.off("failed", handler);
+      client?.connection.off("update", handler);
     };
   };
 }
@@ -55,11 +55,10 @@ function subscribeToAllStatusChanges(client: Realtime | null) {
 export function useAblyClientStatus(client: Realtime | null) {
   const status = useSyncExternalStore(
     (handler) => subscribeToAllStatusChanges(client)(handler),
-    () => (
+    () =>
       client?.connection.state
         ? connectionStateToClientStatus[client.connection.state]
-        : AblyClientStatus.IDLE
-    ),
+        : AblyClientStatus.IDLE,
     () => AblyClientStatus.IDLE,
   );
 

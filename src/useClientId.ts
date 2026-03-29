@@ -1,5 +1,5 @@
-import { nanoid } from 'nanoid';
-import { useRef } from 'react';
+import { nanoid } from "nanoid";
+import { useRef } from "react";
 
 export function useClientId(clientId: string | null) {
   const uniqueClientIdRef = useRef(nanoid(8));

@@ -1,21 +1,19 @@
-import Ably from 'ably';
-import {
-  useEffect, useMemo, useRef, useState,
-} from 'react';
-import { nanoid } from 'nanoid';
-import { useAblyClientStatus } from './useAblyClientStatus';
-import { AblyClients } from './AblyClients';
-import { useClientId } from './useClientId';
+import Ably from "ably";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { nanoid } from "nanoid";
+import { useAblyClientStatus } from "./useAblyClientStatus";
+import { AblyClients } from "./AblyClients";
+import { useClientId } from "./useClientId";
 
 type UseAblyOptions = {
-  skip?: boolean
-  clientId?: string
-  autoConnect?: boolean
-  name?: string
-  authCallback?: (data: Ably.Types.TokenParams) => Promise<
-  Ably.Types.TokenDetails | Ably.Types.TokenRequest | string | null
-  >
-  clientOptions?: Ably.Types.ClientOptions
+  skip?: boolean;
+  clientId?: string;
+  autoConnect?: boolean;
+  name?: string;
+  authCallback?: (
+    data: Ably.Types.TokenParams,
+  ) => Promise<Ably.Types.TokenDetails | Ably.Types.TokenRequest | string | null>;
+  clientOptions?: Ably.Types.ClientOptions;
 };
 
 export function useAbly(options: UseAblyOptions) {
@@ -32,39 +30,44 @@ export function useAbly(options: UseAblyOptions) {
       return () => {};
     }
 
-    const ablyClient = AblyClients.registerClient(options.name ?? 'default', hookId.current, () => (
-      new Ably.Realtime({
-        closeOnUnload: true,
-        autoConnect: options.autoConnect ?? true,
-        ...(authCallbackRef.current ? {
-          authCallback: (data, callback) => {
-            authCallbackRef.current!(data)
-              .then((result) => callback(null, result))
-              .catch((err) => callback(err, null));
-          },
-        } : {}),
-        ...options.clientOptions,
-      })
-    ));
+    const ablyClient = AblyClients.registerClient(
+      options.name ?? "default",
+      hookId.current,
+      () =>
+        new Ably.Realtime({
+          closeOnUnload: true,
+          autoConnect: options.autoConnect ?? true,
+          ...(authCallbackRef.current
+            ? {
+                authCallback: (data, callback) => {
+                  authCallbackRef.current!(data)
+                    .then((result) => callback(null, result))
+                    .catch((err) => callback(err, null));
+                },
+              }
+            : {}),
+          ...options.clientOptions,
+        }),
+    );
     setClient(ablyClient);
 
     return () => {
       // @README client will be auto-closed if all locks are released
-      AblyClients.releaseClient(options.name ?? 'default', hookId.current);
+      AblyClients.releaseClient(options.name ?? "default", hookId.current);
     };
   }, [options.skip, options.name, options.clientId, options.clientOptions]);
 
-  return useMemo(() => ({
-    status,
-    client,
-    clientId,
-  } as {
-    status: typeof status
-    client: typeof client
-    clientId: typeof clientId
-  }), [
-    status,
-    client,
-    clientId,
-  ]);
+  return useMemo(
+    () =>
+      ({
+        status,
+        client,
+        clientId,
+      }) as {
+        status: typeof status;
+        client: typeof client;
+        clientId: typeof clientId;
+      },
+    [status, client, clientId],
+  );
 }

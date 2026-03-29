@@ -1,5 +1,5 @@
-import { Types } from 'ably';
-import { useEffect, useRef } from 'react';
+import { Types } from "ably";
+import { useEffect, useRef } from "react";
 
 export function useRetryAttachUntil(
   channel: Types.RealtimeChannelCallbacks | null,
@@ -38,13 +38,13 @@ export function useRetryAttachUntil(
 
     // reset retry count if channel changes, or callback changes or timeout changes
     retryCountRef.current = 0;
-    channel.on('failed', failedHandler);
-    channel.on('attached', attachedOrAttachingHandler);
-    channel.on('attaching', attachedOrAttachingHandler);
+    channel.on("failed", failedHandler);
+    channel.on("attached", attachedOrAttachingHandler);
+    channel.on("attaching", attachedOrAttachingHandler);
     return () => {
-      channel.off('failed', failedHandler);
-      channel.off('attached', attachedOrAttachingHandler);
-      channel.off('attaching', attachedOrAttachingHandler);
+      channel.off("failed", failedHandler);
+      channel.off("attached", attachedOrAttachingHandler);
+      channel.off("attaching", attachedOrAttachingHandler);
     };
   }, [channel, retryTimeout, untilCallback]);
 }

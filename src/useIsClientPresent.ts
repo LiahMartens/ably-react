@@ -1,9 +1,7 @@
-import { Types } from 'ably';
-import {
-  useEffect, useRef, useState,
-} from 'react';
-import { useCallbackRef } from 'use-auto-callback-ref';
-import { useChannelStatus } from './useChannelStatus';
+import { Types } from "ably";
+import { useEffect, useRef, useState } from "react";
+import { useCallbackRef } from "use-auto-callback-ref";
+import { useChannelStatus } from "./useChannelStatus";
 
 // can be used to determine whether a client is present on a specific channel
 export function useIsClientPresent(
@@ -43,8 +41,8 @@ export function useIsClientPresent(
       }
     };
 
-    channel?.on('attached', updateClientPresenceRef.current);
-    channel?.on('update', updateClientPresenceRef.current);
+    channel?.on("attached", updateClientPresenceRef.current);
+    channel?.on("update", updateClientPresenceRef.current);
     channel?.presence.subscribe(handler, (err) => {
       // trigger error handler
       if (err) onErrorRef.current?.(err);
@@ -57,8 +55,8 @@ export function useIsClientPresent(
     });
 
     return () => {
-      channel?.off('attached', updateClientPresenceRef.current);
-      channel?.off('update', updateClientPresenceRef.current);
+      channel?.off("attached", updateClientPresenceRef.current);
+      channel?.off("update", updateClientPresenceRef.current);
       channel?.presence.unsubscribe(handler);
     };
   }, [channel, channelStatus, clientId, onErrorRef]);

@@ -1,4 +1,4 @@
-import { Types } from 'ably';
+import { Types } from "ably";
 
 export function waitForAttached(
   channel: Types.RealtimeChannelCallbacks,
@@ -15,28 +15,28 @@ export function waitForAttached(
   };
 
   const promise = new Promise<void>((resolve, reject) => {
-    if (channel.state === 'attached') {
+    if (channel.state === "attached") {
       resolve();
     } else {
       const handler = () => {
         cancelTimeout();
-        channel.off('attached', handler);
+        channel.off("attached", handler);
         resolve();
       };
       cancel = () => handler();
-      channel.on('attached', handler);
+      channel.on("attached", handler);
 
       if (timeout) {
         rejectTimeoutId = setTimeout(() => {
           cancelTimeout();
-          channel.off('attached', handler);
+          channel.off("attached", handler);
           reject();
         }, timeout);
       }
     }
   }) as Promise<void> & {
-    cancel: typeof cancel
-    canceled: boolean
+    cancel: typeof cancel;
+    canceled: boolean;
   };
   promise.canceled = false;
   promise.cancel = cancel;
